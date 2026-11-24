@@ -45,6 +45,12 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
+        .foamsurf-hero {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
         .flare-wordmark {
             display: block;
             width: 100%;
@@ -125,6 +131,19 @@
                 </div>
 
                 <div class="glass-panel rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/20">
+                    <div class="aspect-video rounded-lg mb-4 overflow-hidden relative" style="background:#e4edf3">
+                        <canvas class="foamsurf-hero" aria-label="Animated FoamSurf wordmark: Gaussian surfels over a moving Voronoi medium"></canvas>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">FoamSurf: A Voronoi-Surfel Representation for Differentiable Rendering</h4>
+                    <p class="text-slate-400 text-sm mb-4">Surfaces as Gaussian surfels, the scattering medium as space-filling Voronoi cells, traced together by one differentiable ray tracer. The two separate cleanly, so the seabed and the water can be edited, stylized or removed independently.</p>
+                    <div class="flex gap-3">
+                        <a href="https://grzegorzwilczynski.com/foamsurf/" target="_blank" rel="noopener noreferrer" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-md transition">Project Page</a>
+                        <a href="https://github.com/gwilczynski95/foamsurf" target="_blank" rel="noopener noreferrer" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-md transition">Code</a>
+                        <a href="https://www.youtube.com/watch?v=QFoWXgKC2Co" target="_blank" rel="noopener noreferrer" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-md transition">Video</a>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/20">
                     <div class="aspect-video bg-slate-800 rounded-lg mb-4 overflow-hidden relative">
                         <img 
                             src="static/quantumgs.png" 
@@ -143,29 +162,10 @@
                 </div>
 
                 <div class="glass-panel rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/20">
-                    <div class="aspect-video bg-slate-800 rounded-lg mb-4 overflow-hidden relative">
-                        <img 
-                            src="static/mindthegap.jpg" 
-                            alt="MindTheGap visualization" 
-                            class="w-full h-full bg-white p-[10px] object-contain"
-                        >
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">MindTheGap: Disjoint Views Reconstruction</h4>
-                    <p class="text-sm font-semibold text-yellow-400 mb-3">Submitted to NeurIPS 2026</p>
-                    <p class="text-slate-400 text-sm mb-4">Bridging the spatial divide in 3D reconstruction by introducing generalized priors to synthesize novel views from strictly non-overlapping images.</p>
-                    <div class="flex gap-3">
-                        <a href="#" target="_blank" rel="noopener noreferrer" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-md transition">Project Page</a>
-                        <a href="https://arxiv.org/abs/2605.07550" target="_blank" rel="noopener noreferrer" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-md transition">Paper</a>
-                        <a href="https://github.com/gwilczynski95/GLADOS" target="_blank" rel="noopener noreferrer" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-md transition">Code</a>
-                    </div>
-                </div>
-
-                <div class="glass-panel rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/20">
                     <div class="aspect-video bg-white rounded-lg mb-4 overflow-hidden relative">
                         <canvas class="flare-wordmark" aria-label="Animated FlaRe wordmark"></canvas>
                     </div>
                     <h4 class="text-xl font-bold mb-2">FlaRe: Floating Radiance Networks</h4>
-                    <p class="text-sm font-semibold text-yellow-400 mb-3">Submitted to AAAI 2027</p>
                     <p class="text-slate-400 text-sm mb-4">Combining explicit ray-traceable geometry with continuous local neural radiance functions for interactive rendering, editing, and recursive ray tracing.</p>
                     <div class="flex gap-3">
                         <a href="https://kbyrski.github.io/FlaRe/" target="_blank" rel="noopener noreferrer" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-md transition">Project Page</a>
@@ -177,6 +177,15 @@
 
             <h4 class="text-2xl font-bold mb-6 mt-12 text-slate-200">Other Publications</h4>
             <div class="space-y-6">
+                <div class="border-l-2 border-blue-500 pl-4">
+                    <h5 class="text-lg font-bold text-slate-100">MindTheGap: Disjoint Views Reconstruction</h5>
+                    <p class="text-slate-400 text-sm mt-1 mb-2">Bridging the spatial divide in 3D reconstruction by introducing generalized priors to synthesize novel views from strictly non-overlapping images.</p>
+                    <div class="flex gap-4">
+                        <a href="https://arxiv.org/abs/2605.07550" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-400 hover:text-blue-300">Read Paper &rarr;</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-400 hover:text-blue-300">Project Page &rarr;</a>
+                    </div>
+                </div>
+
                 <div class="border-l-2 border-blue-500 pl-4">
                     <h5 class="text-lg font-bold text-slate-100">MeshSplats: Mesh-Based Gaussian Splatting for Real-Time Large-Scale Rendering</h5>
                     <p class="text-sm font-semibold text-emerald-400 mt-1">Accepted to ICCS 2026</p>
@@ -243,6 +252,119 @@
         </section>
 
     </main>
+
+<script>
+    // FoamSurf card: the project page's header in small, Gaussian surfels forming the name over a moving Voronoi medium.
+    (() => {
+        const canvas = document.querySelector('.foamsurf-hero');
+        if (!canvas?.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 1, height = 1, layers = [], splats = [], visible = true, raf = 0, seed = 4317, start = 0;
+        const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+        const sprite = document.createElement('canvas');
+        sprite.width = sprite.height = 64;
+        const brush = sprite.getContext('2d');
+        const g = brush.createRadialGradient(32, 32, 0, 32, 32, 31);
+        g.addColorStop(0, 'rgba(180,35,49,.98)');
+        g.addColorStop(.32, 'rgba(205,48,62,.94)');
+        g.addColorStop(.65, 'rgba(232,96,101,.60)');
+        g.addColorStop(1, 'rgba(234,106,112,0)');
+        brush.fillStyle = g; brush.fillRect(0, 0, 64, 64);
+
+        function resize() {
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = Math.max(1, rect.width); height = Math.max(1, rect.height);
+            canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            seed = 4317;
+            const k = width / 1200;
+            layers = [
+                {cols: 8, rows: 5, depth: .35, amplitude: 22 * k * 2},
+                {cols: 6, rows: 4, depth: .65, amplitude: 34 * k * 2},
+                {cols: 4, rows: 3, depth: 1, amplitude: 46 * k * 2}
+            ].map((layer, index) => {
+                const sites = [];
+                for (let y = -1; y < layer.rows + 1; y++) for (let x = -1; x < layer.cols + 1; x++)
+                    sites.push({x: (x + .25 + random() * .7) * width / layer.cols, y: (y + .2 + random() * .75) * height / layer.rows,
+                        phase: random() * Math.PI * 2, speed: .18 + random() * .2 + index * .045, shade: random()});
+                return {...layer, sites};
+            });
+            const mask = document.createElement('canvas');
+            mask.width = Math.ceil(width); mask.height = Math.ceil(height);
+            const m = mask.getContext('2d', {willReadFrequently: true});
+            let size = height * .4;
+            m.font = `900 ${size}px Arial, sans-serif`;
+            size *= Math.min(1, width * .84 / m.measureText('FoamSurf').width);
+            m.font = `900 ${size}px Arial, sans-serif`;
+            m.textAlign = 'center'; m.textBaseline = 'middle';
+            m.fillText('FoamSurf', width / 2, height * .52);
+            const pixels = m.getImageData(0, 0, mask.width, mask.height).data;
+            const step = Math.max(2.2, size / 30);
+            splats = [];
+            for (let y = step; y < mask.height - step; y += step) for (let x = step; x < mask.width - step; x += step) {
+                const px = Math.round(x + (random() - .5) * step * .65), py = Math.round(y + (random() - .5) * step * .65);
+                if (pixels[(py * mask.width + px) * 4 + 3] < 140) continue;
+                splats.push({x: px, y: py, rx: step * (1.05 + random() * .85), ry: step * (.48 + random() * .4),
+                    angle: -1.1 + random() * 2.2, phase: random() * 6.28, alpha: .55 + random() * .45, speed: .45 + random() * .55});
+            }
+            draw(0);
+        }
+        function clip(polygon, a, b) {
+            const nx = b.x - a.x, ny = b.y - a.y, c = (b.x * b.x + b.y * b.y - a.x * a.x - a.y * a.y) * .5, out = [];
+            for (let i = 0; i < polygon.length; i++) {
+                const p = polygon[i], q = polygon[(i + 1) % polygon.length];
+                const dp = p[0] * nx + p[1] * ny - c, dq = q[0] * nx + q[1] * ny - c;
+                if (dp <= 0) out.push(p);
+                if ((dp <= 0) !== (dq <= 0)) { const t = dp / (dp - dq); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+            }
+            return out;
+        }
+        function layer(l, t, near) {
+            const points = l.sites.map(s => ({...s, x: s.x + Math.sin(t * s.speed + s.phase) * l.amplitude,
+                y: s.y + Math.cos(t * s.speed * .8 + s.phase) * l.amplitude * .8}));
+            for (const a of points) {
+                let poly = [[0, 0], [width, 0], [width, height], [0, height]];
+                for (const b of points) { if (a !== b) poly = clip(poly, a, b); if (!poly.length) break; }
+                if (!poly.length) continue;
+                ctx.beginPath(); ctx.moveTo(...poly[0]); for (const p of poly.slice(1)) ctx.lineTo(...p); ctx.closePath();
+                ctx.fillStyle = near ? `rgba(137,181,207,${.02 + Math.pow(a.shade, 3) * .22})` : `rgba(94,157,193,${(.035 + a.shade * .11) * l.depth})`;
+                ctx.fill(); ctx.lineWidth = near ? .9 : .6;
+                ctx.strokeStyle = `rgba(66,129,166,${near ? .2 : .19 * l.depth})`; ctx.stroke();
+                ctx.fillStyle = `rgba(57,120,159,${near ? .4 : .28 * l.depth})`;
+                for (const p of poly) { ctx.beginPath(); ctx.arc(p[0], p[1], near ? 1.4 : .9, 0, Math.PI * 2); ctx.fill(); }
+            }
+        }
+        function draw(ms) {
+            const t = reduced ? 0 : ms / 1000;
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#e4edf3'; ctx.fillRect(0, 0, width, height);
+            layer(layers[0], t, false); layer(layers[1], t, false);
+            const move = Math.max(1.5, Math.min(4, width / 200));
+            for (const s of splats) {
+                const drift = Math.sin(t * s.speed + s.phase);
+                ctx.save();
+                ctx.translate(s.x + drift * move, s.y + Math.cos(t * s.speed * .8 + s.phase) * move * .75);
+                ctx.rotate(s.angle + drift * .38);
+                ctx.globalAlpha = s.alpha * (.85 + .15 * Math.sin(t * s.speed * .6 + s.phase));
+                ctx.drawImage(sprite, -s.rx, -s.ry, s.rx * 2, s.ry * 2);
+                ctx.restore();
+            }
+            layer(layers[2], t, true);
+        }
+        function tick(now) {
+            if (!visible || document.hidden) { raf = 0; return; }
+            if (!start) start = now;
+            if (now - (tick.last || 0) >= 1000 / 24) { tick.last = now; draw(now - start); }
+            raf = requestAnimationFrame(tick);
+        }
+        const run = () => { if (!reduced && !raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
+        new IntersectionObserver(e => { visible = e[0].isIntersecting; run(); }).observe(canvas);
+        document.addEventListener('visibilitychange', run);
+        new ResizeObserver(resize).observe(canvas);
+    })();
+</script>
 
 <script>
     (() => {
