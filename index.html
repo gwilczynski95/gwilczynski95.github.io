@@ -455,23 +455,23 @@
     const viewer = new GaussianSplats3D.Viewer({
         'rootElement': container,
         'useBuiltInControls': true,
-        // Y = -0.05 lowers the model slightly in the frame; Z = 0.75 gives more headroom above it
-        'initialCameraPosition': [0.06, -0.05, 0.75],
-        'initialCameraLookAt': [0.06, -0.05, 0],
+        'initialCameraPosition': [0, -0.02, 0.75],
+        'initialCameraLookAt': [0, -0.05, 0],
         'cameraUp': [0, 1, 0],
         'sharedMemoryForWorkers': false
     });
 
-    viewer.addSplatScene("./static/gin.splat", {
+    viewer.addSplatScene("./static/avatar-v9.splat", {
         'progressiveLoad': false,
         'rotation': [-0.7071, 0, 0, 0.7071]
     }).then(() => {
+        viewer.camera.fov = 54;
+        viewer.camera.updateProjectionMatrix();
         viewer.start();
 
         let isAutoOrbiting = true;
 
-        let angle = 0;
-        const speed = 0.012;
+        const startedAt = performance.now();
 
         // Split the orbit radius across two axes to form an ellipse:
         // wider horizontal sweep, very subtle vertical motion (nearly flat)
@@ -484,13 +484,13 @@
 
         const camera = viewer.camera;
 
-        function orbitCamera() {
+        function orbitCamera(now) {
             if (!isAutoOrbiting) return;
 
-            angle += speed;
+            const angle = (now - startedAt) * 0.00072;
 
-            camera.position.x = baseX + Math.cos(angle) * radiusX;
-            camera.position.y = baseY + Math.sin(angle) * radiusY;
+            camera.position.x = baseX + Math.sin(angle) * radiusX;
+            camera.position.y = baseY + Math.cos(angle) * radiusY;
             camera.position.z = baseZ;
 
             camera.lookAt(0, -0.05, 0);
