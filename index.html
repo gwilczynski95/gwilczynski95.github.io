@@ -58,6 +58,16 @@
             position: relative;
             z-index: 10;
         }
+
+        /* Current Research: scene completion demo */
+        .scn{display:grid;grid-template-columns:7fr 5fr;gap:24px;border-radius:16px;padding:24px}
+        .scn .view{position:relative;min-height:300px;background:#0f172a;border-radius:8px;overflow:hidden;touch-action:pan-y;cursor:grab}.scn .view:active{cursor:grabbing}.scn .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+        .scn .ph{position:absolute;top:10px;width:64px;margin:0;font-size:12px;font-weight:600;pointer-events:none;text-shadow:0 1px 4px #000}.scn .ph img{display:block;width:100%;border-radius:6px;border:2px solid #60a5fa}.scn #scn-pa{left:10px}.scn #scn-pb{right:10px}
+        .scn .side{display:flex;flex-direction:column}.scn h4{font-size:20px;line-height:28px;font-weight:700;margin:0 0 8px}.scn .side p{margin:0 0 10px;font-size:14px;line-height:20px;color:#94a3b8}.scn .side a{color:#34d399}
+        .scn .sl{display:flex;align-items:center;gap:10px;font-size:13px;color:#cbd5e1;margin-top:auto;white-space:nowrap}.scn .sl input{flex:1;min-width:60px;accent-color:#2dd4bf;height:28px}
+        .scn .grp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.scn button{font:400 14px/20px Inter,system-ui,sans-serif;color:#f8fafc;background:#334155;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}.scn button:hover{background:#475569}.scn button[aria-pressed=true]{background:#0f766e}.scn button:focus-visible,.scn input:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+        .scn #scn-err{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center}
+        @media(max-width:800px){.scn{grid-template-columns:1fr;gap:16px;padding:16px}.scn .view{min-height:0;aspect-ratio:3/2}.scn .ph{width:52px}}
     </style>
 
   <script type="importmap">
@@ -98,6 +108,20 @@
                     <a href="https://www.linkedin.com/in/gwilczynski95/" target="_blank" rel="noopener noreferrer" class="px-6 py-2 rounded-full glass-panel hover:bg-slate-700 font-semibold transition">LinkedIn</a>
                     <a href="https://x.com/gwilczynski95" target="_blank" rel="noopener noreferrer" class="px-6 py-2 rounded-full glass-panel hover:bg-slate-700 font-semibold transition">X</a>
                 </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h3 class="text-3xl font-bold mb-8 border-b border-slate-700 pb-4">Current Research</h3>
+            <div class="scn glass-panel">
+<div class="view" id="scn-view"><canvas id="scn-gl" role="img" aria-label="3D kitchen scene. Two photographed parts stay fixed while the missing corner between them is filled in."></canvas>
+<figure class="ph" id="scn-pa"><img alt="Input photo A: door and kitchen counter">Photo A</figure><figure class="ph" id="scn-pb"><img alt="Input photo B: kitchen window and cabinets">Photo B</figure><div id="scn-err">This demo needs WebGL2, which is not available in this browser.</div></div>
+<div class="side"><h4>Generating the part of a scene nobody photographed</h4>
+<p>Two photos of the same place, with nothing in common between them. What is in the gap? There is more than one good answer, so I want a model that can propose several complete 3D scenes that match both photos.</p>
+<p>A follow-up to <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2605.07550">Mind the Gap</a>, working directly in the latent space of a 3D scene model.</p>
+<p>This is an output I already got while working on this project. It is still a work in progress.</p>
+<label class="sl"><span>Two photos</span><input id="scn-t" type="range" min="0" max="1000" value="0" aria-label="Completion progress"><span>Full scene</span></label>
+<div class="grp"><button id="scn-hl" aria-pressed="false">Show generated</button><button id="scn-fly" aria-pressed="false">Walk through</button><button id="scn-rst">Replay</button></div></div>
             </div>
         </section>
 
@@ -514,6 +538,8 @@
         container.addEventListener('wheel', stopOrbit);
     });
 </script>
+
+<script defer src="./static/scene-completion.js"></script>
 
 </body>
 </html>
